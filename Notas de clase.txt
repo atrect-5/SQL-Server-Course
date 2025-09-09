@@ -1,0 +1,273 @@
+////////////////////// Diagrama entidad relacion //////////////////////
+Abreviaciones: 
+	-> SGBD : Sistema de Gestión de Bases de Datos
+	-> MSSQL : Microsoft SQL Server
+		Es un -> RDBMS: sistema de gestión de bases de datos relacional
+	-> SSMS : SQL Server Management Studio (herramienta gráfica que se usa para interactuar con MSSQL.)
+	-> DBMS : DataBase managment system
+
+Base de datos:	Conjunto de informacion organizada con el fin de cumplir un objetivo.
+
+	Caracteristicas que debe tener una base de datos:
+		Capacidad de acceso
+		Versatilidad
+		Integridad
+		Seguridad y privacidad
+		Minima redundancia
+
+	Fases de diseño:
+		Diseño conceptual - Modelo Entidad relacion (MER)
+			Representacion visual (como lo hacia en el CETI)
+		Diseño logico - Modelo relacional (MR)
+			EJ de entidades:
+				PERSONA(Nombre, Estatura, Edad)
+				dominio(nombre): caracter de n tamaño
+				dominio(estatura): 0 hasta 2.5 decimal
+				dominio(edad): 0 hasta 130 entero
+			(* <- para atributos opcionales)
+			(completo_segmento <- para atributos compuestos)
+			(para atributos multivaluados, se crea otra entidad con una clave foranea)
+			EJ de relaciones:
+				(1:1) Una clave foranea en una de las entidades (puede ser de cualquiera)
+				(1:N) El que lleva la "N" tiene una clave foranea de la otra entidad
+				(N:M) Se crea otra entidad con claves foraneas hacia las entidades principales
+		Diseño fisico
+
+	Tipos de atributos:
+		Atributo simple y monovaluado
+		Atributo identificador principal
+		Atributo identificador alternativo
+		Atributo multivaluado (puede tener varios valores)
+		Atributo opcional
+		Atributo compuesto (se compone de varios valores)
+	
+	Restricciones: 
+		Tipo de Correspondencia de cardinalidades
+			Numero de ejemplares de una entidad asociados a una combinacion de ejemplares. (1 o N)
+		Cardinalidades maximas y minimas
+			Numero maximo y minimo de ejemplares de una entidad que puede relacionarse con un ejemplar de otra entidad (0,1)(1,1)(0,N)(1,N) 
+		Restricciones:
+			Restriccion Nulo: No permite valor nulo en el atributo
+			Restriccion de identidad: No permite tener 2 valores repetidos en claves primarias
+			Restriccion de integridad de Entidad: No permite valor nulo en claves primarias 
+			Restriccion de integridad referencial: No permite valores en FK que no existan en PK (si permite nulos)
+			Restriccion de clave alterna: No permite valores repetidos en la clave alterna
+			Restriccion de dominio: Los datos deben ser del dominio especifico.
+
+Diagrama Entidad Relación Un diagrama o modelo entidad–relación es una herramienta para el modelado de datos que permite representar las entidades relevantes de un sistema de información así como sus interrelaciones y propiedades.
+
+Nota, para usar sql server debes descargar el motor de la base de datos que usaras (express es gratis pero con limitaciones) y el SQL Server Managment Stusdio (SSMS), que es con el que iteractuaras con la base de datos usando el motor descargado
+
+////////////////////// Conceptos básicos SQL. //////////////////////
+
+Creacion de una base de datos: 
+Para crear una base de datos con SSMS puede hacerlo con una query (consulta):
+	-> CREATE DATABASE <NombreDeLaBaseDeDatos>;
+		Extra: si se quiere verificar si ya existe la tabla, se puede hacer lo siguiente
+		IF NOT EXISTS (
+			SELECT name
+				FROM sys.databases
+				WHERE name = N'<NombreDeLaBaseDeDatos>'
+			)
+			BEGIN
+				CREATE DATABASE <NombreDeLaBaseDeDatos>;
+			END
+	-> Despues se debe ejecutar la sentencia (F5 como shortcut) (si se selecciona una parte, solo se ejecutara esa)
+Tambien se puede crear una base de datos con clic derecho en la carpeta de Bases de datos dentro del SSMS y luego clic izq en "Nueva base de datos", luego colocando el nombre de la base de datos y te permite hacer algunas otras configuraciones.
+
+****Conexion a la base de datos****
+Para conectarse a la base de datos desde SSMS, en la parte superior izq, aparece un seletor, ahi podemos seleccionar a cual base de datos queremos conectarnos.
+Tambien se puede conectar por medio de una query:
+	-> USE <NombreDeLaBaseDeDatos>;
+
+****Tablas****
+Las tablas son usadas para almacenar datos
+El nombre de la tabla es unico dentro de la base de datos (normalmente en plural)
+Las tablas deben tener una o mas columas y las columnas deben estar asociadas con un tipo de dato (depende de lo que va a alamacenar) 
+
+Para crear una tabla, puede ser viendo el directorio de carpetas, abriendo las carpetas dentro de la base de datos que queremos y dar clic derecho en "tablas", y clic izq en nuevo>tabla
+Tambien se puede crear con sentencias SQL:
+	-> CREATE TABLE <nombreTabla> (
+		<nombreColumna1> <tipoDeDato>,
+		<nombreColumna2> <tipoDeDato>,
+	);
+
+El campo de la clave primaria, se le coloca PRIMARY KEY
+Cuando se crea una tabla, se puede agregar 'IDENTITY(i,n)' (i es el numero inicial y n es el incremento por registro) a una columna, esto indica que ese campo se va a agregar incrementalmente POR LA BASE DE DATOS cuando se crea un nuevo registro.
+
+	**Insertar Datos**
+Para agregar datos dentro de una tabla con lenguaje SQL, se hace:
+	-> INSET INTO <nombreTabla> (<nombreColumna>, <nombreColumna2>)
+	VALUES (<valor1>, <valor2>),
+	(<valor2.1>, <valor2.2>),
+	(<valor3.1>, <valor3.2>);
+
+	**Leer/Recuperar Datos**
+Para leer los datos de una tabla con lenguaje SQL, se hace:
+	-> SELECT <nombreColumna>, <nombreColumna2> FROM <nombreTabla>
+	WHERE <condicion_opcional>;
+Si se quiere traer todas las columnas, se usa ' * ' en lugar del nombre de las columnas (aunque lo mas "seguro" es señalar las columnas que se van a necesitar)
+Los datos devueltos por la consulta se almacenan en una tabla de resultado denomindaos result-set
+
+
+	**Borrar Datos**
+	-> DELETE FROM <nombreTabla>
+	WHERE <condicion>;
+Aqui es muy importante incluir la condicion, por que si no se agrega, se eliminaran todos los registros de la tabla
+
+	**Editar/Actualizar Datos**
+	-> UPDATE <nombreTabla>
+	SET <columna1> = <dato1>, <columna2> = <dato2>
+	WHERE <condicion>
+Aqui tambien es importante agregar la condicion, si no, se actualizaran todos los registros de la tabla
+
+
+////Otros tipos de consultas para SQL////
+
+	**Truncate Table**
+	-> TRUNCATE TABLE [database_name.] [schema_name.] table_name
+Sirve para remover todos los registros de una tabla en SQL Server (como un DELETE sin WHERE, pero resetea el contador del IDENTITY)
+NOTA: No se puede truncar si alguna tabla depende de esta
+
+	**Campos/Columnas Caculadas**
+Son campos virtuales que podria no estar realmente almacenado en la tabla, Este usa datos de otros campos para calcular el valor que tendra en ese momento y que se visualizara en la fila (o tambien en otra tabla qe creemos momentaneamente como un VIEW).
+No se puede utilizar restricciones como default, FK o NOT NULL y no pueden setearse con un UPDATE
+	-> CREATE TABLE <nombreTabla> (
+		<nombreColumna1> <tipoDeDato>,
+		<nombreColumna2> <tipoDeDato>,
+		<columnaCalculada> AS <nombreColumna1> +/*%- <nombreColumna2>
+	);
+
+	**Ordenar Registros**
+Para poder ordenar registros, usamos la sentencia ORDER BY
+	-> SELECT <nombreColumna>, <nombreColumna2> FROM <nombreTabla>
+	ORDER BY <nombreColumna> ASC/DESC, <nombreColumna2> ASC/DESC;
+Esto ordena ascendente o descendentemente tomando como referencia la columna especificada (por default se ordena de manera ascendente).
+NOTA: Se puede ordenar por mas de una columna (cada una ascendente o descendente independientemente), primero se ordenara por la primer columna, si hay 2 o mas datos iguales, se ordenaran segun la segunda.
+
+	**Operador BETWEEN**
+Sirve para sentencias WHERE, donde quieres obtener los registros en un rango determinado
+	-> SELECT <nombreColumna>, <nombreColumna2> FROM <nombreTabla>
+	BETWEEN <dato1> AND <dato2>;
+NOTA: Para determinar los 2 limites, debes usar la palabra AND
+NOTA2: Los datos devueltos si incluyen los limites indicados (>= AND <=)
+NOTA3: El limite inferior es el primero que se especifica
+Se puede usar para numeros, texto (alfabeticamente) o fechas.
+
+	**Operador IN**
+Sirve para sentencias WHERE para obtener los registros que coincidan con algun elemento de una lista.
+	-> SELECT <nombreColumna>, <nombreColumna2> FROM <nombreTabla>
+	WHERE <nombreColumna> IN (valor1, valor2, ...);
+Es equivalente a usar varios OR (columna = valor1 OR columna = valor2 OR ...)
+NOTA: No distingue mayusculas de minusculas
+
+	**Busqueda de patrones**
+Para busar patrones, se utiliza la palabra reservada 'LIKE', y usa comodines simples para hacer coincidencias de patrones en cadenas de texto.
+	-> SELECT <nombreColumna>, <nombreColumna2> FROM <nombreTabla>
+	WHERE <nombreColumna> LIKE <expresion>;
+Los comodines que usa son:
+%: Coincide con cualquier número de caracteres (incluyendo cero).
+_: Coincide con exactamente un carácter.
+NOTA: No distingue mayusculas de minusculas
+
+	**Contar**
+Sirve para contar la cantidad de registros que concuerdan con una sentencia
+Se usa con la palabra 'COUNT'
+	-> SELECT COUNT(nombreColumna) AS '<nombre>' FROM <nombreTabla>
+	WHERE <condicionOpcional>;
+
+	**Promedio**
+Nos retorna el promedio de un valor de una columna numerica
+	-> SELECT AVG(nombreColumna) FROM <nombreTabla>
+	WHERE <condicionOpcional>;
+
+	**Sumar**
+Nos retorna la suma total de los valores de una columna numerica
+	-> SELECT SUM(nombreColumna) FROM <nombreTabla>
+	WHERE <condicionOpcional>;
+
+////////////////////// Tipos De Datos //////////////////////
+
+El tipo de dato de una columna define que valor puede almacenar la columna
+El nombre del tipo de dato depende del gestor de bases de datos que se este utilizando (aunque sulen ser similares)
+
+	**Tipos de datos de cadena**
+
+Tipo de dato		Tamaño Maximo				Descripcion
+char(n)       		8,000 caracteres			Cadena de caracteres de ancho fijo
+varchar(n)			8,000 caracteres			Cadena de caracteres de ancho variable
+varchar(max)		1,073,741,824 caracteres	Cadena de caracteres de ancho variable
+text				2GB of text data			Cadena de caracteres de ancho variable
+nchar				4,000 caracteres			Cadena Unicode de ancho fijo
+nvarchar			4,000 caracteres			Cadena Unicode de ancho variable
+nvarchar(max)		536,870,912 caracteres	    Cadena Unicode de ancho variable
+ntext          		2GB of text data			Cadena Unicode de ancho variable
+binary(n)			8,000 bytes			        Cadena Binaria de ancho fijo
+varbinary			8,000 bytes			        Cadena Binaria de ancho variable
+varbinary(max)		2GB					        Cadena Binaria de ancho variable
+image          		2GB					        Cadena Binaria de ancho variable (Actualmente se suelen guardar imagenes en un servidor a parte y en la base de datos se guarda el link o acceso a la imagen)
+
+
+	**Tipos de datos numericos**
+
+Tipo de dato		Tamaño Maximo		Rango
+bit   				b					Entero que puede ser 0, 1 o null
+tinyint    			1 byte				Enteros 0 a 255
+smallint			2 bytes				Enteros -32,768 ~ 32,767
+int 				4 bytes				Enteros -2,147,483,648 ~ 2,147,483,647
+bigint				8 bytes				Enteros -9,223,372,036,854,775,808 ~ 9,223,372,036,854,775,807
+decimal(p,s)		5-17 bytes 			-10^38+1 ~ 10^38-1
+numeric(p,s)		5-17 bytes 			-10^38+1 ~ 10^38-1
+smallmoney		    4 bytes				Monetarios -214,748.3748 ~ 214,748.3747
+money			    8 bytes				Mon	-922,337,203,685,477.5808 ~ 922,337,203,685,477.5807
+float(n)			4 o 8 bytes			Precision flotante -1.79E + 308 ~ 1.79E + 308
+real 				4 bytes				Precision flotante -3.40 E + 38 ~ 3.40 E + 38
+
+
+	**Tipos de datos de fecha**
+
+Tipo de dato		Tamaño Maximo		Rango (dd/mm/aaaa)
+Datetime			8 bytes				Desde 1/1/1753 ~ 31/12/9999 presicion 3.33 ms
+Datetime2			6-8 bytes			Desde 1/1/0001 ~ 31/12/9999 presicion 1000 ns
+Smalldatetime		4 bytes				Desde 1/1/1900 ~ 6/6/2079 precision 1 m
+Date 				3 bytes				Fecha 1/1/0001 ~ 31/12/9999 precision 1 d
+Time				3-5 bytes			Almacena un tiempo con precision de 100 ns
+Datetimeoffset		8-10				Equivalente DateTime2 con zona horaria
+Timestamp								Valor unico que se actualiza cuando se crea o modifica una fila (se basa en el reloj interno, no corresponde al tiempo real)
+
+	**Valores nulos**
+Un campo con valor NULL es un campo que no tiene valor. Tal vez pueda ser un valor opcional en una tabla.
+Se puede saber si un campo de un registro es nulo usando 'IS NULL' en la sentencia SQL (si quieres saber si no es nulo se usa 'IS NOT NULL')
+Para que un campo de una tabla no pueda tener un valor nulo, se debe agregar 'NOT NULL' despues de cuando se declara la columna, o 'NULL 'para que acepte valores nulos
+
+//////////////////////Operadores relacionales//////////////////////
+
+=	igual
+<> | != distinto
+>	mayor
+<	menor
+>=	mayor o igual
+<=	menor o igual
+
+//////////////////////Operadores Aritmeticos//////////////////////
+
++ 	Suma
+-	Resta
+*	Multiplicacion 
+/	Division
+%	Modulo, restante
+
+//////////////////////Operadores Logicos//////////////////////
+
+AND		Para multiples expresiones logicas con mas de una condicion, ambas condiciones deben ser verdaderas para que el resultado lo sea.
+OR		Para multiples expresiones logicas con mas de una condicion, basta que una condicion sea verdadera para que el resultado lo sea
+BETWEEN	Compara un dato en un rango de valores
+EXISTS	Comprueba si existe un dato en un SELECT
+IN		Comprueba si un valor esta en un conjunto de datos
+LIKE  	Permite comparar datos de tipo caracter no exactos
+NOT		Niega el resultado de una o mas condiciones
+IS NULL	Comparar si el valor del campo en NULL
+UNIQUE	Lista valores sin incluir duplicados
+
+
+

@@ -186,6 +186,25 @@ Nos retorna la suma total de los valores de una columna numerica
 	-> SELECT SUM(nombreColumna) FROM <nombreTabla>
 	WHERE <condicionOpcional>;
 
+////////////////////// Funciones de agrupamiento////////////////////// 
+
+	**Agrupar Registros**
+GROUP BY se usa para agurpar filas que contienen el mismo valor.
+Ademas, se utiliza con la instruccion SELECT y opcionalmente junto a funciones agregadas. 
+Se denominan consulas agrupadas y devuelven una sola fila por registro.
+	-> SELECT ... FROM <nombreTabla>
+	GROUP BY <columna1>, <columna2>
+	HAVING <condicion>
+Se pueden agregar funciones de agregacion (max, min, sum, avg), pero en el GROUP BY se deben agregar los atributos que no sean funciones de agregacion
+HAVING puede trabajar con las funciones de agregacion, a diferencia de WHERE
+
+
+	**Clausula TOP**
+Sirve para indicar la cantidad de registros que queremos que nos retorne
+	-> SELECT TOP n <nombreColumna> FROM <nombreTabla>
+	WHERE <condicion_opcional>;	
+Esto nos trae los primeros n registros de la tabla
+
 ////////////////////// Tipos De Datos //////////////////////
 
 El tipo de dato de una columna define que valor puede almacenar la columna
@@ -269,5 +288,10 @@ NOT		Niega el resultado de una o mas condiciones
 IS NULL	Comparar si el valor del campo en NULL
 UNIQUE	Lista valores sin incluir duplicados
 
+//////////////////////Funciones de Agregacion//////////////////////
 
-
+COUNT	Contar el numero de filas que cumplen una condicion
+SUM		Suma los valores de una columna numerica
+AVG		Calcula el promedio de los valores de una columna numerica
+MIN		Devuelve el valor minimo de una columna
+MAX		Devuelve el valor maximo de una columna

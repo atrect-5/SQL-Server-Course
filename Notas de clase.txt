@@ -1,10 +1,13 @@
-////////////////////// Diagrama entidad relacion //////////////////////
 Abreviaciones: 
 	-> SGBD : Sistema de Gestión de Bases de Datos
 	-> MSSQL : Microsoft SQL Server
 		Es un -> RDBMS: sistema de gestión de bases de datos relacional
 	-> SSMS : SQL Server Management Studio (herramienta gráfica que se usa para interactuar con MSSQL.)
 	-> DBMS : DataBase managment system
+
+Primero debes descargar MSSQL (puede ser express, es gratis pero con algunas limitaciones), despues SSMS para administrar graficamente el motor de base de datos
+
+////////////////////// Diagrama entidad relacion //////////////////////
 
 Base de datos:	Conjunto de informacion organizada con el fin de cumplir un objetivo.
 

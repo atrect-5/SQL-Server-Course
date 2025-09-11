@@ -275,6 +275,68 @@ Combina 2 relaciones realizando un INNER JOIN y luego agrega todos los registros
 	FULL JOIN table2 AS tb2
 	ON tb1.id_FK = tb2.id
 
+////////////////////// Transact SQL //////////////////////
+"Transact-SQL (T-SQL) es una extensión propietaria de SQL desarrollada por Microsoft y Sybase. Es el lenguaje principal utilizado para interactuar con Microsoft SQL Server y Azure SQL Database."
+
+	** Declaracion de variables **
+-Una variable es un objeto que contiene un valor de cualquier tipo
+	-> DECLARE @<nombreVariable> <tipoDeVariable>
+	SET @<nombreVariable> = <valor>
+El nombre de la variable debe iniciar con '@'
+Se puede usar SELECT para asignar un valor a una variable, pero no es un estandar ANSI
+	-> SET @<nombreVariable> = (SELECT <columna> FROM <nombreTabla> WHERE <condicion>)
+pueden asignarse varios valores y se aceptan, sin saber que valor realmente uso
+
+////Estructuras de control////
+
+	** IF-ELSE **
+Nos permite ejecutar u omitir algun bloque que hayamos definido basado en una condicion especifica.
+Si no se cumple la primer condicion, se ejecuta el bloque ELSE
+	-> IF <condicion>
+			<consulta o instruccion>
+	ELSE
+			<consulta2 o instruccion2>
+
+	** CASE **
+Nos permite evaluar una variable y ejecutar un bloque de codigo segun el valor que contenga esta variable
+	-> CASE <input>
+			WHEN a THEN r1
+			WHEN b THEN r2
+			...
+	END
+
+	** WHILE **
+Nos permite ejecutar un bloque de codigo repetidamente mientras la condicion sea verdadera
+	-> WHILE <condicion>
+		BEGIN
+			<bloque>
+		END
+
+	** GOTO **
+Nos permite saltar a una etiqueta definida en el codigo
+	-> GOTO <etiqueta>
+		<codigo-NO-Ejecutado>
+	<etiqueta>:
+		<bloque>
+
+	** TRY-CATCH ** 
+Nos permimte manejar las excepciones (errores) de una mejor manera
+	-> BEGIN TRY
+		<posibles_sentencias_que_podrian_causar_Excepciones>
+	END TRY
+	BEGIN CATCH
+		<manejoExcepcion>
+	END CATCH
+Intenta ejecutar el codigo del TRY, si hay alguna excepcion (error), se ejecuta el bloque del CATCH
+
+//// Metodos para el manejo de errores ////
+
+ERROR_LINE()			Devuelve el numero de linea en el que ocurrio la excepcion
+ERROR_MESSAGE()		Devuelve el texto completo del mensaje de error generado
+ERROR_PROCEDURE()		Devuelve el nombre del procedimiento almacenado o disarador donde ocurrio el error
+ERROR_NUMBER()		Devuelve el numero del error que ocurrio
+ERROR_SEVERITY()		Devuelve el nivel de gravedad del erro que ocurrio
+ERROR_STATE()			Devuelve el numero de estado del error que ocurrio
 
 ////////////////////// Tipos De Datos //////////////////////
 

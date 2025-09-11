@@ -25,7 +25,9 @@ Cada archivo SQL está diseñado para practicar y entender conceptos clave de SQ
 - `2-Creacion de base de datos y CRUD de registros (SQL Server - AzulSchool).sql`: Ejemplos de creación de base de datos, tablas y operaciones CRUD.
 - `3-Truncate table.sql`: Ejemplos de truncado de tablas, columnas calculadas y otras operaciones avanzadas.
 - `4-Funciones de agrupamiento.sql`: Ejemplos de funciones de agrupamiento como GROUP BY, HAVING y clausula TOP.
-- `5-Indices`: Ejemplos de creación y uso de índices.
+- `5-Indices.sql`: Ejemplos de creación y uso de índices.
+- `6-JOIN.sql`: Ejemplos con INNER, CROSS, RIGHT, LEFT y FULL JOIN.
+- `7-Transact SQL.sql`: Ejemplos con Trasnsact SQL, como IF-ELSE, CASE, TRY-CATCH y WHILE.
 - `Notas importantes.txt`: Notas sobre funciones SQL (resumen de todo)
 
 ## Uso

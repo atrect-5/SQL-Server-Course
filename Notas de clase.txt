@@ -205,6 +205,37 @@ Sirve para indicar la cantidad de registros que queremos que nos retorne
 	WHERE <condicion_opcional>;	
 Esto nos trae los primeros n registros de la tabla
 
+////////////////////// Indices //////////////////////
+
+Nos sirve para obtener la informacion de una consulta de una manera mas rapida en tablas con muchos registros,
+Pero a costa de un mayor tiempo para las operaciones de escritura y un uso adicional de espacio para almacenar el indice.
+(Si una tabla no tiene indices, sus datos estan sin ordenar)
+Excisten 2 tipos de indices:
+	Columnares: Son estructuras de datos que almacenan los valores de una columna de forma contigua, lo que permite un acceso más rápido a los datos.
+	Filas: Son estructuras de datos que almacenan los valores de una fila de forma contigua, lo que permite un acceso más rápido a los datos.
+		-> Indices agrupados: Se ordenan fisicamente en el disco los datos de la tabla segun el indice. Una tabla solo puede tener un indice agrupado. Si no se especifica un indice agrupado, SQL Server crea uno automaticamente en la clave primaria
+			-> CREATE CLUSTERED INDEX <nombreIndice> ON <nombreTabla> (<columna>); -- Crea un indice agrupado
+		-> Indices no agrupados: Se almacenan los punteros a las filas en el disco, permitiendo un acceso más rápido a los datos sin reordenar la tabla.
+			-> CREATE NONCLUSTERED INDEX <nombreIndice> ON <nombreTabla> (<columna>); -- Crea un indice no agrupado
+
+Para listar los indices de una tabla, se hace asi:
+	-> sp_helpindex <nombreTabla>;
+Para eliminar un indice, se hace asi:
+	-> DROP INDEX <nombreIndice> ON <nombreTabla>;
+
+Para no permitir nulos en un indice, se usa 'UNIQUE' (Tampoco permite datos duplicados).
+
+////////////////////// Borrar cache //////////////////////
+
+Se utiliza en SQL Server para tareas de administración y pruebas de rendimiento.
+NOTA: No deben hacerse en entornos de producción, ya que puede afectar el rendimiento del servidor y de los usuarios conectados.
+Útil para pruebas de rendimiento donde quieres evitar que el motor use planes previamente optimizados, también se usa en pruebas de rendimiento para simular una carga "fría" (sin datos en caché)
+
+DBCC FREEPROCCACHE WITH NO_INFOMSGS; -- Libera la caché de planes de ejecución, obligando a que se recompilen las consultas la próxima vez que se ejecuten.
+DBCC DROPCLEANBUFFERS WITH NO_INFOMSGS; -- Limpia los buffers de datos en memoria, fuerzando a SQL Server a leer los datos desde el disco en lugar de usar los que ya están en memoria.
+	
+	-> WITH NO_INFOMSGS: Esto sirve para que no se escriban mensajes de completado de cada instruccion
+
 ////////////////////// Tipos De Datos //////////////////////
 
 El tipo de dato de una columna define que valor puede almacenar la columna

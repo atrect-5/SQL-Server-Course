@@ -109,7 +109,6 @@ Para leer los datos de una tabla con lenguaje SQL, se hace:
 Si se quiere traer todas las columnas, se usa ' * ' en lugar del nombre de las columnas (aunque lo mas "seguro" es señalar las columnas que se van a necesitar)
 Los datos devueltos por la consulta se almacenan en una tabla de resultado denomindaos result-set
 
-
 	**Borrar Datos**
 	-> DELETE FROM <nombreTabla>
 	WHERE <condicion>;
@@ -235,6 +234,47 @@ DBCC FREEPROCCACHE WITH NO_INFOMSGS; -- Libera la caché de planes de ejecución
 DBCC DROPCLEANBUFFERS WITH NO_INFOMSGS; -- Limpia los buffers de datos en memoria, fuerzando a SQL Server a leer los datos desde el disco en lugar de usar los que ya están en memoria.
 	
 	-> WITH NO_INFOMSGS: Esto sirve para que no se escriban mensajes de completado de cada instruccion
+
+////////////////////// Relaciones entre tablas //////////////////////
+
+** Proyeccion **
+Nos permite filtrar las columnas/atributos que se requieren mostrar de una relacion
+** Renombramiento **
+Permite renombrar la relacion o los atributos de una relacion 
+	-> SELECT <atributo> AS atr FROM <tabla> AS tab
+
+	** CROSS JOIN **
+Es el resultado del producto cartesiano de las relaciones que intervienen en la combinacion.
+Combina todos los registros de las 2 tablas, es decir, hace la multiplicacion de los registros de las tablas
+	-> SELECT tb1.column1, tb2.column2 
+	FROM table1 AS tb1
+	CROSS JOIN table2 AS tb2
+
+	** INNER JOIN **
+Combina 2 relaciones cuando se necesita especificar el/los atributo/s con los que se combinaran.
+	-> SELECT tb1.column1, tb2.column2 
+	FROM table1 AS tb1
+	INNER JOIN table2 AS tb2
+	ON tb1.id_FK = tb2.id
+Usa ON para hacer la relacion entre las tablas y solo traiga los registros que se relacionan entre si, es decir, si en la primer tabla el atributo de relacion (id_PK) esta nulo, quiere decir que no se relaciona con ningun registro de la segunda tabla, por ende, no aparece en la consulta.
+
+	**LEFT & RIGHT JOIN**
+Combina 2 relaciones realizando un INNER JOIN y luego agrega todos los registros de la relacion de la parte izq (la primera nombrada) que no satisfacen la combinacion con la relacion de la parte derecha.
+(Si se usa RIGHT JOIN, se agregan los registros de la derecha, es decir, la segunda nombrada)
+	-> SELECT tb1.column1, tb2.column2 
+	FROM table1 AS tb1
+	LEFT/RIGHT JOIN table2 AS tb2
+	ON tb1.id_FK = tb2.id
+Si en la primer tabla el atributo de relacion (id_PK) esta nulo, asi aparecera.
+
+	**FULL JOIN**
+Combina 2 relaciones realizando un INNER JOIN y luego agrega todos los registros de ambas tablas sin coincidencias
+ (union de LEFT y RIGHT JOIN)
+	-> SELECT tb1.column1, tb2.column2 
+	FROM table1 AS tb1
+	FULL JOIN table2 AS tb2
+	ON tb1.id_FK = tb2.id
+
 
 ////////////////////// Tipos De Datos //////////////////////
 

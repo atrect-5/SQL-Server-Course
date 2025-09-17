@@ -2,8 +2,39 @@
 DBCC FREEPROCCACHE WITH NO_INFOMSGS; -- Libera la cach� de planes de ejecuci�n.
 DBCC DROPCLEANBUFFERS WITH NO_INFOMSGS; -- Limpia los buffers de datos en memoria.
 
-/*La base de datos que se usa, esta dividida en 3 archivos dentro de la carpeta '/Ciudadano'*/
-USE Ciudadano;
+/*Los datos de la base de datos que se usa, esta dividida en 3 archivos dentro de la carpeta '/Ciudadano'*/
+Create database [Ciudadano]
+
+USE [Ciudadano] 
+
+/****** Object:  Table [dbo].[Ciudadano] ******/
+CREATE TABLE [dbo].[Ciudadano](
+	[NOM1] [nvarchar](25) NULL,
+	[NOM2] [nvarchar](25) NULL,
+	[APE1] [nvarchar](25) NULL,
+	[APE2] [nvarchar](25) NULL,
+	[APE3] [nvarchar](25) NULL,
+	[FECNACIMIE] [datetime2](7) NULL,
+	[EDAD] [smallint] NULL,
+	[GENERO] [smallint] NULL,
+	[CODDEP] [smallint] NULL,
+	[CODMUN] [smallint] NULL,
+	[CODCOM] [float] NULL,
+	[DIRECCION] [nvarchar](80) NULL,
+	[NRO_CASA] [nvarchar](8) NULL,
+	[NRO_ZONA] [smallint] NULL,
+	[ORDEN_CED] [nvarchar](3) NULL,
+	[NUMREG_CED] [float] NULL,
+	[DPI] [float] NULL,
+	[NROBOLETA] [float] NULL,
+	[STATUS] [nvarchar](6) NULL,
+	[COD_GEO] [nvarchar](20) NULL,
+	[FECH_INSCR] [datetime2](7) NULL,
+	[FECH_MODIF] [datetime2](7) NULL,
+	[MUESTRA] [nvarchar](1) NULL,
+	[FILTRO] [nvarchar](1) NULL
+)
+GO
 
 SELECT COUNT(*) FROM dbo.Ciudadano;
 

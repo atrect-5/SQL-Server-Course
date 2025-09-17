@@ -1,1 +1,0 @@
-Esta carpeta contiene 3 archivos para armar una base de datoss con muchos registros para probar los indices

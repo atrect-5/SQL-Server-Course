@@ -16,6 +16,8 @@ Aquí encontrarás archivos con instrucciones y ejemplos de código SQL que cubr
 - Conteo de registros
 - Funciones de agrupamiento (GROUP BY, HAVING)
 - Indices
+- Consultas de convinacion de tablas con JOIN
+- Introduccion a Transact SQL
 
 Cada archivo SQL está diseñado para practicar y entender conceptos clave de SQL Server. Puedes abrirlos y ejecutarlos en tu entorno de SQL Server para experimentar y aprender de manera práctica.
 
